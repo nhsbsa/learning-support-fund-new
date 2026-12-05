@@ -32,6 +32,6 @@ router.use('/lsf-public/v10/sign-in', require('./views/lsf-public/v10/sign-in/_r
 // Routes for LSF Web
 // ================================
 
-
+router.use(require('./sen-routes'));
 
 module.exports = router;
