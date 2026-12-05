@@ -19,15 +19,10 @@
   </style>
 {% endblock %}
 
-{% block header %}
-  {{ header({
-    transactional: true,
-    transactionalService: {
-      name: "Learning Support Fund",
-      href: "/sen"
-    }
-  }) }}
-{% endblock %}
+service: {
+text: serviceName,
+href: "/"
+},
 
 {% block footer %}
   <footer class="lsf-footer">
