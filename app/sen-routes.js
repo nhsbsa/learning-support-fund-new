@@ -64,7 +64,7 @@ router.get('/parental-support', (req, res) => res.render(senView('parental-suppo
 router.post('/parental-support', (req, res) => {
   const answer = req.body['has-dependent-child']
   req.session.data['has-dependent-child'] = answer
-  if (!answer) return res.render(senView('parental-support'), { error: { field: 'dependent-child-yes', message: 'Select whether you have parental responsibility for a child' } })
+  if (!answer) return res.render(senView('parental-support'), { error: { field: 'dependent-child-yes', message: 'Select yes if you have parental responsibility for a child' } })
   return res.redirect(answer === 'yes' ? '/child-details' : '/parental-support-not-eligible')
 })
 router.get('/parental-support-not-eligible', (req, res) => res.render(senView('parental-support-not-eligible')))
@@ -74,8 +74,8 @@ router.post('/child-details', (req, res) => {
   const name = (req.body['child-full-name'] || '').trim()
   const day = req.body['child-dob-day']; const month = req.body['child-dob-month']; const year = req.body['child-dob-year']
   const error = (field, message) => res.render(senView('child-details'), { values: { childFullName: name, day, month, year }, error: { field, message } })
-  if (!name) return error('child-full-name', "Enter the child's name")
-  if (!day || !month || !year) return error('child-dob-day', "Enter the child's date of birth")
+  if (!name) return error('child-full-name', "Enter your child's name")
+  if (!day || !month || !year) return error('child-dob-day', "Enter your child's date of birth")
   if (!validDate(day, month, year)) return error('child-dob-day', 'Enter a real date of birth')
   const age = ageOnCutoff(day, month, year)
   if (age < 0 || age > 17) return error('child-dob-day', "Your Child must be born after 1 September 2011 for you to be eligible for Parental Support")
@@ -89,15 +89,15 @@ router.get('/evidence-overview-15-to-17', (req, res) => journey(req) === '15-to-
 router.post('/evidence-overview/continue', (req, res) => {
   const evidence = req.session.data['uploaded-evidence'] || []
   const template = journey(req) === '15-to-17' ? 'evidence-overview-15-to-17' : 'evidence-overview-under-15'
-  if (!evidence.some(item => relationshipEvidence(item.type))) return renderOverview(req, res, template, 'Upload a birth certificate or adoption certificate')
-  if (journey(req) === '15-to-17' && !evidence.some(item => senEvidence(item.type))) return renderOverview(req, res, template, 'Upload evidence of special educational needs')
+  if (!evidence.some(item => relationshipEvidence(item.type))) return renderOverview(req, res, template, 'You must upload a birth certificate or adoption certificate')
+  if (journey(req) === '15-to-17' && !evidence.some(item => senEvidence(item.type))) return renderOverview(req, res, template, 'You must upload evidence of special educational needs')
   return res.redirect('/check-answers')
 })
 
 function renderUpload (res, template, error) { res.render(senView(template), { error }) }
 function processUpload (req, res, template, allowed) {
   const type = req.body['evidence-type']; const file = req.file
-  if (!allowed.includes(type)) return renderUpload(res, template, { field: 'evidence-type', message: 'Select a type of evidence shown on this page' })
+  if (!allowed.includes(type)) return renderUpload(res, template, { field: 'evidence-type', message: 'Select an evidence type' })
   if (!file) return renderUpload(res, template, { field: 'evidence-file', message: 'Select a file to upload' })
   req.session.data['uploaded-evidence'] = req.session.data['uploaded-evidence'] || []
   req.session.data['uploaded-evidence'].push({ type, fileName: file.originalname })
@@ -120,7 +120,7 @@ router.post('/submit-student-declaration', (req, res) => {
   if (![acceptDeclaration].flat().some(value => acceptedValues.includes(value))){
     return res.render(senView('student-declaration'), {
       values: { acceptDeclaration },
-      error: { text: 'Accept the declaration before submitting your claim', href: '#accept-declaration', message: 'Accept the declaration before submitting your claim' }
+      error: { text: 'You must accept the declaration before submitting your application', href: '#accept-declaration', message: 'You must accept the declaration before submitting your application' }
     })
   }
   sessionData['parental-support-application-status'] = 'Pending approval'
