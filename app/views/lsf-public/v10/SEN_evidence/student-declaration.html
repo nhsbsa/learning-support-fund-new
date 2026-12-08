@@ -20,9 +20,36 @@
 {% block content %}
   <div class="nhsuk-grid-row">
     <div class="nhsuk-grid-column-two-thirds">
-      {% if error %}
-        {{ errorSummary({ titleText: 'There is a problem', errorList: [{ text: error.message, href: '#accept-declaration' }] }) }}
-      {% endif %}
+     
+
+{% if error %}
+<div class="nhsuk-error-summary"
+    aria-labelledby="error-summary-title"
+    role="alert"
+    tabindex="-1">
+<h2 class="nhsuk-error-summary__title"
+     id="error-summary-title">
+   There is a problem
+</h2>
+<div class="nhsuk-error-summary__body">
+<ul class="nhsuk-list nhsuk-error-summary__list">
+<li>
+<a href="#accept-declaration">
+         {{ error.message }}
+</a>
+</li>
+</ul>
+</div>
+</div>
+{% endif %}
+
+      <div class="nhsuk-error-summary" id="declaration-client-error" role="alert" tabindex="-1" hidden>
+        <h2 class="nhsuk-error-summary__title">There is a problem</h2>
+        <ul class="nhsuk-list nhsuk-error-summary__list">
+          <li><a href="#accept-declaration">You must accept the declaration before submitting your application</a></li>
+        </ul>
+      </div>
+
 
       <h1>Student declaration</h1>
       <p>Make sure you've reviewed all the information you gave us, and you've read the declaration carefully. If you choose not to accept it, we cannot process your NHS Learning Support Fund (LSF) application.</p>
@@ -115,12 +142,7 @@
         <p>I declare the information I've given on this form and in any supporting documents is complete and accurate. I understand and accept that if I give NHSBSA Student Services false or misleading information, they may refuse or withdraw financial support. I may also be liable to criminal prosecution, civil proceedings, or both.</p>
       </section>
 
-      <div class="nhsuk-error-summary" id="declaration-client-error" role="alert" tabindex="-1" hidden>
-        <h2 class="nhsuk-error-summary__title">There is a problem</h2>
-        <ul class="nhsuk-list nhsuk-error-summary__list">
-          <li><a href="#accept-declaration">Accept the declaration before submitting your claim</a></li>
-        </ul>
-      </div>
+
 
       <form action="/submit-student-declaration" method="post" id="student-declaration-form" novalidate>
         <div class="nhsuk-form-group{% if error %} nhsuk-form-group--error{% endif %}" id="accept-declaration-form-group">
@@ -143,41 +165,7 @@
         <button class="nhsuk-button" type="submit">Submit application</button>
       </form>
 
-      <script>
-        (function () {
-          var form = document.getElementById('student-declaration-form')
-          var checkbox = document.getElementById('accept-declaration')
-          var formGroup = document.getElementById('accept-declaration-form-group')
-          var errorSummary = document.getElementById('declaration-client-error')
-
-          function clearError () {
-            formGroup.classList.remove('nhsuk-form-group--error')
-            errorSummary.hidden = true
-            checkbox.removeAttribute('aria-describedby')
-          }
-
-          form.addEventListener('submit', function (event) {
-            if (checkbox.checked) {
-              clearError()
-              // The normal browser route is used once the declaration has been accepted.
-              // The server-side POST route remains as the no-JavaScript fallback.
-             // form.action = '/application-completed'
-            //  form.method = 'get'
-              return
-            }
-
-            event.preventDefault()
-            formGroup.classList.add('nhsuk-form-group--error')
-            checkbox.setAttribute('aria-describedby', 'declaration-client-error')
-            errorSummary.hidden = false
-            errorSummary.focus()
-          })
-
-          checkbox.addEventListener('change', function () {
-            if (checkbox.checked) clearError()
-          })
-        }())
-      </script>
+      
     </div>
   </div>
 {% endblock %}
