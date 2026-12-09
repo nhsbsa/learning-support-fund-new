@@ -13,15 +13,22 @@
   </style>
 {% endblock %}
 
-{% block outerContent %}
-  <a class="nhsuk-back-link" href="/check-answers">Go back</a>
-{% endblock %}
+
+
+
 
 {% block content %}
+      <div style="margin-top: -50px; padding-bottom: 32px;">
+<a class="nhsuk-back-link" href="/check-answers">
+       Go back
+</a>
+</div>
+
+
+
   <div class="nhsuk-grid-row">
     <div class="nhsuk-grid-column-two-thirds">
-     
-
+    
 {% if error %}
 <div class="nhsuk-error-summary"
     aria-labelledby="error-summary-title"
