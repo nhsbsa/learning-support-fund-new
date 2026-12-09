@@ -1,9 +1,7 @@
 {% extends 'lsf-public/v10/SEN_evidence/lsf-layout.html' %}
 {% set pageName = "Enter your child's details" %}
 
-{% block outerContent %}
-  <a class="nhsuk-back-link" href="/parental-support">Go back</a>
-{% endblock %}
+
 
 {% block content %}
   <div class="nhsuk-grid-row">
@@ -11,6 +9,12 @@
       {% if error %}
         {{ errorSummary({ titleText: 'There is a problem', errorList: [{ text: error.message, href: '#' + error.field }] }) }}
       {% endif %}
+
+      <div style="margin-top: -50px; padding-bottom: 32px;">
+<a class="nhsuk-back-link" href="/parental-support">
+       Go back
+</a>
+</div>
 
       <p class="nhsuk-hint">SSRN0001217 - Jen Smith</p>
       <h1>Enter your child's details</h1>
