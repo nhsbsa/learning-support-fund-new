@@ -78,7 +78,7 @@ router.post('/child-details', (req, res) => {
   if (!day || !month || !year) return error('child-dob-day', "Enter your child's date of birth")
   if (!validDate(day, month, year)) return error('child-dob-day', 'Enter a real date of birth')
   const age = ageOnCutoff(day, month, year)
-  if (age < 0 || age > 17) return error('child-dob-day', "Your Child must be born after 1 September 2011 for you to be eligible for Parental Support")
+  if (age < 0 || age > 17) return error('child-dob-day', "Child's date of birth must be after [DD MM YYYY] for you to be eligible for Parental Support")
   Object.assign(req.session.data, { 'child-full-name': name, 'child-dob-day': day, 'child-dob-month': month, 'child-dob-year': year, 'uploaded-evidence': [] })
   return res.redirect(overviewPath(req))
 })
