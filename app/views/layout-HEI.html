@@ -10,7 +10,7 @@
 {% block head %}
   <!-- Add your custom CSS or Sass in /app/assets/sass/main.scss -->
   {{ super() }}
-  <link href="/css/main.css" rel="stylesheet">
+  <link href="/assets/sass/main.css" rel="stylesheet">
 {% endblock %}
 
 <!-- Set the page title -->
@@ -240,7 +240,7 @@
 {% block bodyEnd %}
   {% block scripts %}
     <!-- Custom JavaScript files can be added to this file -->
-    {% include "includes/scripts.html" %}
+    <script type="module" src="/assets/javascript/main.js"></script>
     <!-- For adding page specific JavsScript -->
     {% block pageScripts %}{% endblock %}
   {% endblock %}
