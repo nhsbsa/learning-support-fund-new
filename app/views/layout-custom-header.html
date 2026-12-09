@@ -2,7 +2,7 @@
 
 {% block head %}
   {{ super() }}
-  <link href="/css/main.css" rel="stylesheet">
+  <link href="/assets/sass/main.css" rel="stylesheet">
 {% endblock %}
 
 {% block pageTitle %}
@@ -79,7 +79,7 @@
   </script>
 
   {% block scripts %}
-    {% include "includes/scripts.html" %}
+    <script type="module" src="/assets/javascript/main.js"></script>
     {% block pageScripts %}{% endblock %}
   {% endblock %}
 {% endblock %}
