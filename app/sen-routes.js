@@ -31,7 +31,16 @@ function journey (req) {
 function overviewPath (req) { return journey(req) === '15-to-17' ? '/evidence-overview-15-to-17' : '/evidence-overview-under-15' }
 function uploadPath (req) { return journey(req) === '15-to-17' ? '/upload-evidence-15-to-17' : '/upload-evidence-under-15' }
 function relationshipEvidence (type) { return ['Birth certificate', 'Adoption certificate'].includes(type) }
-function senEvidence (type) { return ['Education, Health and Care (EHC) plan', 'Statement of Special Educational Needs (SEN)', 'Signed letter from school or college confirming SEN registration'].includes(type) }
+function senEvidence (type) {
+ return [
+   'Education, Health and Care Plan (EHCP)',
+   'School SEN support plans',
+   'Individual Education Plan (IEP) or equivalent',
+   "Letter from the school's SENCO confirming SEN status",
+   'School records showing the child is on the SEN register',
+   'Annual review documents relating to SEN Support'
+ ].includes(type)
+}
 function formattedDob (data) {
   const months = ['January','February','March','April','May','June','July','August','September','October','November','December']
   return data['child-dob-day'] ? `${Number(data['child-dob-day'])} ${months[Number(data['child-dob-month']) - 1]} ${data['child-dob-year']}` : 'Not provided'
@@ -106,7 +115,16 @@ function processUpload (req, res, template, allowed) {
 router.get('/upload-evidence-under-15', (req, res) => journey(req) === 'under-15' ? renderUpload(res, 'upload-evidence-under-15') : res.redirect(uploadPath(req)))
 router.post('/upload-evidence-under-15', upload.single('evidence-file'), (req, res) => processUpload(req, res, 'upload-evidence-under-15', ['Birth certificate', 'Adoption certificate']))
 router.get('/upload-evidence-15-to-17', (req, res) => journey(req) === '15-to-17' ? renderUpload(res, 'upload-evidence-15-to-17') : res.redirect(uploadPath(req)))
-router.post('/upload-evidence-15-to-17', upload.single('evidence-file'), (req, res) => processUpload(req, res, 'upload-evidence-15-to-17', ['Birth certificate', 'Adoption certificate', 'Education, Health and Care (EHC) plan', 'Statement of Special Educational Needs (SEN)', 'Signed letter from school or college confirming SEN registration']))
+router.post('/upload-evidence-15-to-17', upload.single('evidence-file'), (req, res) => processUpload(req, res, 'upload-evidence-15-to-17', [
+ 'Birth certificate',
+ 'Adoption certificate',
+ 'Education, Health and Care Plan (EHCP)',
+ 'School SEN support plans',
+ 'Individual Education Plan (IEP) or equivalent',
+ "Letter from the school's SENCO confirming SEN status",
+ 'School records showing the child is on the SEN register',
+ 'Annual review documents relating to SEN Support'
+]))
 router.post('/remove-evidence/:index', (req, res) => { const list = req.session.data['uploaded-evidence'] || []; list.splice(Number(req.params.index), 1); return res.redirect(overviewPath(req)) })
 
 router.get('/check-answers', (req, res) => { const data = req.session.data; res.render(senView('check-answers'), { evidenceOverviewPath: overviewPath(req), answers: { parentalResponsibility: data['has-dependent-child'] === 'yes' ? 'Yes' : 'No', childName: data['child-full-name'] || 'Not provided', childDob: formattedDob(data), evidenceFile: (data['uploaded-evidence'] || []).map(item => `${item.type} – ${item.fileName}`).join(', ') || 'Not provided' } }) })

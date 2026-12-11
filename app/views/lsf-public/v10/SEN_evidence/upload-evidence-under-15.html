@@ -4,11 +4,8 @@
 
 
 {% block content %}
-
-     <div style="margin-top: -50px; padding-bottom: 32px;">
-<a class="nhsuk-back-link" href="/evidence-overview-under-15">
-       Go back
-</a>
+<div style="margin-top: -50px; padding-bottom: 32px;">
+  <a class="nhsuk-back-link" href="/evidence-overview-under-15">Go back</a>
 </div>
 
   <div class="nhsuk-grid-row">
@@ -32,13 +29,21 @@
       <p>Attachments must be jpg, jpeg, bmp, png, tif or pdf, and no more than 8MB.</p>
 
       <form action="/upload-evidence-under-15" method="post" enctype="multipart/form-data">
-        <div class="nhsuk-form-group">
-          <label class="nhsuk-label" for="evidence-type">Type of evidence</label>
-          <select class="nhsuk-select" id="evidence-type" name="evidence-type">
-            <option value="">Select the type of evidence</option>
-            <option>Birth certificate</option>
-            <option>Adoption certificate</option>
-          </select>
+        <div class="nhsuk-form-group{% if error and error.field == 'evidence-type' %} nhsuk-form-group--error{% endif %}">
+          <fieldset class="nhsuk-fieldset"{% if error and error.field == 'evidence-type' %} aria-describedby="evidence-type-error"{% endif %}>
+            <legend class="nhsuk-fieldset__legend nhsuk-fieldset__legend--s">Type of evidence</legend>
+            {% if error and error.field == 'evidence-type' %}<span class="nhsuk-error-message" id="evidence-type-error">{{ error.message }}</span>{% endif %}
+            <div class="nhsuk-radios">
+              <div class="nhsuk-radios__item">
+                <input class="nhsuk-radios__input" id="evidence-type" name="evidence-type" type="radio" value="Adoption certificate">
+                <label class="nhsuk-label nhsuk-radios__label" for="evidence-type">Adoption certificate</label>
+              </div>
+              <div class="nhsuk-radios__item">
+                <input class="nhsuk-radios__input" id="evidence-type-2" name="evidence-type" type="radio" value="Birth certificate">
+                <label class="nhsuk-label nhsuk-radios__label" for="evidence-type-2">Birth certificate</label>
+              </div>
+            </div>
+          </fieldset>
         </div>
 
         <div class="nhsuk-form-group nhsuk-file-upload" data-module="nhsuk-file-upload">
@@ -51,6 +56,4 @@
       </form>
     </div>
   </div>
-
-
 {% endblock %}
